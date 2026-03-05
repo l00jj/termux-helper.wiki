@@ -1,5 +1,20 @@
 # Ubuntu 环境
 
+## 使用秘钥
+因为目前的环境并不是真正的 Ubuntu，所以 Git 默认找的是一个 /root/.ssh 的路径，这个路径实际是 Termux 的，不是 Ubuntu 的，所以实际使用秘钥需要在让 Ubuntu 能看到 Termux 的路径，但这样后期添加秘钥也是非常麻烦。比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
+
+```shell
+nano /etc/ssh/ssh_config
+```
+```txt
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile /etc/ssh/ssh_host_ed25519_key  # <--- 替换为需要的秘钥
+    IdentitiesOnly yes
+    StrictHostKeyChecking no                    # <--- 可选：避免首次连接询问 yes/no (测试环境用)
+```
+
 ## ssh 的位置
 ```shell
 ls /etc/ssh
@@ -18,6 +33,5 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key
 
 ## Github 中使用
-
 使用对应的 .pub 内容进行黏贴即可
 
