@@ -4,17 +4,16 @@
 
 一个基于 paddleocr 的 ONNX 量化推理方案
 
-## 安装指定版本 Python
+当前流程参考版本为 [RapidOCR v3.7.0](https://rapidai.github.io/RapidOCRDocs/latest/changelog/v3.7.0/)
 
+## 安装开发基础库
 
 ```
+export MAKE_OPTS="-j$(nproc)"
 apt update && apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm
 ```
 
-(可选但推荐) 开启多线程加速编译
-```
-export MAKE_OPTS="-j$(nproc)"
-```
+## 安装指定版本 Python
 
 ```
 PYTHON_VERSION="3.10.20"
@@ -24,10 +23,28 @@ pyenv global $PYTHON_VERSION
 > 查询版本可以使用 pyenv install --list | grep "3.10"
 
 
+## 安装 OpenCV
 
+必要图形库
+```shell
+apt install -y libgl1 libx11-6 libglib2.0-0 libsm6 libxrender1 libxext6 libgomp1 ccache
 ```
 
+安装 opencv-python-headless
+```shell
+pip install opencv-python-headless --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
+
+## 安装 RapidOCR
+
+```shell
+pip install rapidocr onnxruntime
+```
+
+
+
+
+
 
 
 
