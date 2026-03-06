@@ -15,9 +15,18 @@ apt update && apt install -y make build-essential libssl-dev zlib1g-dev libbz2-d
 
 ## 安装指定版本 Python
 
+安装 pyenv
 ```shell
 curl https://pyenv.run | bash
 ```
+*完成后需要根据提示执行*
+```shell
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - bash)"
+```
+
+
 
 ```
 PYTHON_VERSION="3.10.20"
