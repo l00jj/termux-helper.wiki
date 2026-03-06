@@ -81,6 +81,10 @@ pip install rapidocr onnxruntime
 
 经过测试，在 Termux [v0.119.0-beta.3](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.3)[v0.119.0-beta.3](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.3) 的环境下，原装飞桨+多线程手搓优化，其性能是比不上直装[RapidOCR](https://github.com/RapidAI/RapidOCR)[RapidOCR](https://github.com/RapidAI/RapidOCR)的性能，只能作为后备方案，而且代码量还更大
 
+大概的性能为：
+RapidOCR 执行全3项推理结果：elapse_list=[0.9131390629918315, 0.12306510400958359, 2.868756769981701], elapse=3.904960936983116,
+PaddleOCR 执行2项推理结果：测试 assets/test/miui-farm-list.png ocr，函数 ocr_rects 耗时: 4.4679 秒
+
 本流程适用于老系统部署，当前 paddleX3.3 已不支持 Linux-aarch64 的部署，故只能选择旧版安装
 因为使用到 anaconda 建议使用 Termux [v0.119.0-beta.2](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.2)
 
