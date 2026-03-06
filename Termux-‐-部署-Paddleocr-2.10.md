@@ -38,6 +38,14 @@ conda create -y -n venv python=3.10
 conda activate venv
 ```
 
+## 启动自动进入
+```shell
+nano ~/.bashrc
+```
+```shell
+conda activate venv
+```
+
 ## 安装飞桨
 ```shell
 # 换源
