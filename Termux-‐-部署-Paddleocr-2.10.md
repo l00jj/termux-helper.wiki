@@ -13,17 +13,18 @@ apt install -y libgl1 libx11-6 libglib2.0-0 libsm6 libxrender1 libxext6 libgomp1
 下载安装脚本
 
 当前流程的参考版本 https://repo.anaconda.com/miniconda/Miniconda3-py313_26.1.1-1-Linux-aarch64.sh
-
 其他版本可以去找仓库 https://repo.anaconda.com/miniconda/
 ```shell
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
-```
+URL="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh"
+INSTALL_DIR="/root/miniconda3"
 
-安装 - 执行默认初始化
-```shell
-bash Miniconda3-latest-Linux-aarch64.sh
+wget -O- "$URL" | bash -s -- -b -p "$INSTALL_DIR" && "$INSTALL_DIR/bin/conda" init bash && source ~/.bashrc
 ```
-> 注意中间确认初始化环节是 yes，不然手动添加很麻烦
+> URL 是版本
+> INSTALL_DIR 安装地址
+> -b 是批量安装，全部选择 Enter 通过
+> -O- 是通道的意思，如果 -qO- 是静默的意思
+> 如果手动安装注意中间确认初始化环节是 yes
 
 切换清华源
 ```shell
