@@ -48,5 +48,5 @@ git config --global user.name "p20pro"
 
 如果直接内容拷贝的秘钥，还会遇到权限问题，不允许任何人都能读的权限秘钥
 ```shell
-chmod 600 ssh_host_ed25519_key
+chmod 600 /etc/ssh/ssh_host_ed25519_key
 ```
