@@ -1,7 +1,17 @@
-# 指定版本安装 Ubuntu / Debian
+# 官方指南
 
-> 需要去官网查看最新的使用方法
-> https://github.com/termux/proot-distro
+最好先查看最新的使用方法
+https://github.com/termux/proot-distro
+
+# 非指定下载
+
+如果只希望创建多环境，可以直接用替身名实现多环境
+```shell
+proot-distro install --override-alias ubuntu-venv ubuntu
+```
+> --override-alias 后面跟的是名字，用于启动
+> 安装后会提示启动指令
+
 
 ## 1. 默认下载找到地址
 
