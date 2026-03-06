@@ -1,4 +1,42 @@
-# 飞桨环境
+# RapidOCR
+
+[RapidOCR](https://github.com/RapidAI/RapidOCR)[RapidOCR](https://github.com/RapidAI/RapidOCR)
+
+一个基于 paddleocr 的 ONNX 量化推理方案
+
+## 安装指定版本 Python
+
+
+```
+apt update && apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm
+```
+
+(可选但推荐) 开启多线程加速编译
+```
+export MAKE_OPTS="-j$(nproc)"
+```
+
+```
+PYTHON_VERSION="3.10.20"
+pyenv install $PYTHON_VERSION
+pyenv global $PYTHON_VERSION
+```
+> 查询版本可以使用 pyenv install --list | grep "3.10"
+
+
+
+```
+
+```
+
+
+
+
+
+
+# 原装飞桨 paddlepaddle3.0.0 + paddleocr2.10 环境
+
+经过测试，在 Termux [v0.119.0-beta.3](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.3)[v0.119.0-beta.3](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.3) 的环境下，原装飞桨+多线程手搓优化，其性能是比不上直装[RapidOCR](https://github.com/RapidAI/RapidOCR)[RapidOCR](https://github.com/RapidAI/RapidOCR)的性能，只能作为后备方案，而且代码量还更大
 
 本流程适用于老系统部署，当前 paddleX3.3 已不支持 Linux-aarch64 的部署，故只能选择旧版安装
 因为使用到 anaconda 建议使用 Termux [v0.119.0-beta.2](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.2)
