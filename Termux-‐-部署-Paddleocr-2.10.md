@@ -1,6 +1,8 @@
 # 飞桨环境
 
 本流程适用于老系统部署，当前 paddleX3.3 已不支持 Linux-aarch64 的部署，故只能选择旧版安装
+因为使用到 anaconda 建议使用 Termux [v0.119.0-beta.2](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.2)
+
 
 ## 安装基础环境
 ```shell
