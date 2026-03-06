@@ -27,7 +27,14 @@ bash Miniconda3-latest-Linux-aarch64.sh
 
 切换清华源
 ```shell
-conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/ && conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ && conda config --set show_channel_urls yes
+# 1. 清除所有现有通道配置（包括那些触发报错的官方通道）
+conda config --remove-key channels
+
+# 2. 重新添加清华源，并设置为严格模式（只使用配置的源，不混用默认源）
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --set show_channel_urls yes
+conda config --set channel_priority strict
 ```
 
 建立环境
