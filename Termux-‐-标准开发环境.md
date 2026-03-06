@@ -116,6 +116,38 @@ apt update && apt install -y make build-essential git curl
 ```
 
 
+
+# 远程开发环境部署搭建
+
+主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号
+
+由于需要用到 nodejs 而且 ssh 进入的是 termux 本体，并不是 ubuntu ，所以需要在 ubuntu 内在建立一个 ssh 服务进行接入。
+### 安装与配置 OpenSSH
+```shell
+apt update && apt install -y openssh-server psmisc
+```
+
+### 启动器下载与创建必要文件夹
+```shell
+curl -fSSLo remote-ssh-boot.sh https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/remote-ssh/remote-ssh-boot.sh && chmod +x remote-ssh-boot.sh && mkdir -p /run/sshd
+```
+
+### 日常启动
+```shell
+bash remote-ssh-boot.sh
+```
+
+### 配置 Remote-SSH
+```
+# p20 termux 远程
+Host MyTermuxPhone
+	HostName 192.168.31.183
+	User root
+	Port 10066
+```
+
+
+
 # 安装 Nodejs
 
 https://nodejs.org/en/download
@@ -167,34 +199,3 @@ pip install opencv-python-headless --break-system-packages -i https://pypi.tuna.
 ```
 
 
-
-
-
-# 远程开发环境部署搭建
-
-主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号
-
-由于需要用到 nodejs 而且 ssh 进入的是 termux 本体，并不是 ubuntu ，所以需要在 ubuntu 内在建立一个 ssh 服务进行接入。
-### 安装与配置 OpenSSH
-```shell
-apt update && apt install -y openssh-server psmisc
-```
-
-### 启动器下载与创建必要文件夹
-```shell
-curl -fSSLo remote-ssh-boot.sh https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/remote-ssh/remote-ssh-boot.sh && chmod +x remote-ssh-boot.sh && mkdir -p /run/sshd
-```
-
-### 日常启动
-```shell
-bash remote-ssh-boot.sh
-```
-
-### 配置 Remote-SSH
-```
-# p20 termux 远程
-Host MyTermuxPhone
-	HostName 192.168.31.183
-	User root
-	Port 10066
-```
