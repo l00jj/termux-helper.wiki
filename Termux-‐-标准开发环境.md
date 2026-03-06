@@ -66,8 +66,12 @@ extra-keys = [[ \
 ```
 
 ```shell
-# 1. 准备新配置的临时文件（明文书写，支持回车）
-cat << 'EOF' > ~/termux_new_config
+# 1. 定义路径变量
+TEMP_CONFIG="$HOME/termux_new_config"
+TARGET_CONFIG="$HOME/.termux/termux.properties"
+
+# 2. 准备新配置的临时文件内容
+cat << 'EOF' > "$TEMP_CONFIG"
 # >>> l00 Config Start >>>
 # 开启这个可以进入 temrux 时不默认开启键盘
 hide-soft-keyboard-on-startup = true
@@ -84,16 +88,18 @@ extra-keys = [[ \
 # <<< l00 Config End <<<
 EOF
 
-# 2. 使用 sed 进行精准块替换
-if grep -q "# >>> l00 Config Start >>>" ~/.termux/termux.properties; then
-    sed -i -e '/# >>> l00 Config Start >>>/r ~/termux_new_config' \
-           -e '/# >>> l00 Config Start >>>/,/# <<< l00 Config End <<</d' ~/.termux/termux.properties
-else
-    cat ~/termux_new_config >> ~/.termux/termux.properties
+# 3. 如果存在旧块，则整块删除
+if grep -q "# >>> l00 Config Start >>>" "$TARGET_CONFIG"; then
+    sed -i '/# >>> l00 Config Start >>>/,/# <<< l00 Config End <<</d' "$TARGET_CONFIG"
 fi
 
-# 3. 清理临时文件并生效
-rm ~/termux_new_config
+# 4. 将新配置追加到文件末尾
+# 先加换行符防止粘连，再追加内容
+echo -e "\n" >> "$TARGET_CONFIG"
+cat "$TEMP_CONFIG" >> "$TARGET_CONFIG"
+
+# 清理临时文件并重载配置
+[ -f "$TEMP_CONFIG" ] && rm "$TEMP_CONFIG"
 termux-reload-settings
 ```
 
