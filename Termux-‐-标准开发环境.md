@@ -90,7 +90,7 @@ echo -e '\n# >>> l00 Init Start >>>\nbash ~/l00-termux-start.sh\n# <<< l00 Init 
 ```shell
 proot-distro install ubuntu
 ```
-> 如果速度过慢或需要指定版本安装，当前为25，参考 [[Termux - Ubuntu]]
+> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[Termux - Ubuntu]]
   
 启动 Ubuntu
 ```shell
