@@ -37,5 +37,5 @@ https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generati
 
 测试
 ```shell
-git -T git@github.com
+ssh -T git@github.com
 ```
