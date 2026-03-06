@@ -13,6 +13,7 @@ apt install -y libgl1 libx11-6 libglib2.0-0 libsm6 libxrender1 libxext6 libgomp1
 下载安装脚本
 
 当前流程的参考版本 https://repo.anaconda.com/miniconda/Miniconda3-py313_26.1.1-1-Linux-aarch64.sh
+
 其他版本可以去找仓库 https://repo.anaconda.com/miniconda/
 ```shell
 URL="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh"
