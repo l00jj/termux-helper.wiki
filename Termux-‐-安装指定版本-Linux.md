@@ -12,6 +12,7 @@ proot-distro install --override-alias ubuntu-venv ubuntu
 > --override-alias 后面跟的是名字，用于启动
 > 安装后会提示启动指令
 
+# 指定版本下载
 
 ## 1. 默认下载找到地址
 
@@ -55,7 +56,7 @@ proot-distro install <alias> # 例如 ubuntu24.sh 就就填写 ubuntu24
 
 
 
-# 启动
+## 启动
 
 ```shell
 proot-distro login ubuntu # debian or ubuntu
