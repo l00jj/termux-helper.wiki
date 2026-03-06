@@ -58,3 +58,4 @@ python -m pip install paddlepaddle==3.0.0 -i https://www.paddlepaddle.org.cn/pac
 # 参考官网安装 https://github.com/PaddlePaddle/PaddleOCR
 python -m pip install paddleocr==2.10.0
 ```
+> paddleocr 安装后内置了 opencv
