@@ -1,7 +1,7 @@
 # Ubuntu 环境
 
 ## 使用秘钥
-因为目前的环境并不是真正的 Ubuntu，所以 Git 默认找的是一个 /root/.ssh 的路径，这个路径实际是 Termux 的，不是 Ubuntu 的，所以实际使用秘钥需要在让 Ubuntu 能看到 Termux 的路径，但这样后期添加秘钥也是非常麻烦。比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
+因为目前的环境并不是真正的 Ubuntu，所以 Git 默认找的是一个 /root/.ssh 的路径，这个路径默认是不存在的，所以需要把秘钥转移到这个路径才有效，但这样后期添加秘钥也是非常麻烦。比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
 
 ```shell
 nano /etc/ssh/ssh_config
