@@ -67,7 +67,7 @@ extra-keys = [[ \
 
 ```shell
 # 1. 准备新配置的临时文件（明文书写，支持回车）
-cat << 'EOF' > /tmp/termux_new_config
+cat << 'EOF' > ~/termux_new_config
 # >>> l00 Config Start >>>
 # 开启这个可以进入 temrux 时不默认开启键盘
 hide-soft-keyboard-on-startup = true
@@ -86,14 +86,14 @@ EOF
 
 # 2. 使用 sed 进行精准块替换
 if grep -q "# >>> l00 Config Start >>>" ~/.termux/termux.properties; then
-    sed -i -e '/# >>> l00 Config Start >>>/r /tmp/termux_new_config' \
+    sed -i -e '/# >>> l00 Config Start >>>/r ~/termux_new_config' \
            -e '/# >>> l00 Config Start >>>/,/# <<< l00 Config End <<</d' ~/.termux/termux.properties
 else
-    cat /tmp/termux_new_config >> ~/.termux/termux.properties
+    cat ~/termux_new_config >> ~/.termux/termux.properties
 fi
 
 # 3. 清理临时文件并生效
-rm /tmp/termux_new_config
+rm ~/termux_new_config
 termux-reload-settings
 ```
 
