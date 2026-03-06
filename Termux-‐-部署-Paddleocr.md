@@ -71,6 +71,12 @@ pip install rapidocr onnxruntime
 
 
 
+
+
+
+
+
+
 # 原装飞桨 paddlepaddle3.0.0 + paddleocr2.10 环境
 
 经过测试，在 Termux [v0.119.0-beta.3](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.3)[v0.119.0-beta.3](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.3) 的环境下，原装飞桨+多线程手搓优化，其性能是比不上直装[RapidOCR](https://github.com/RapidAI/RapidOCR)[RapidOCR](https://github.com/RapidAI/RapidOCR)的性能，只能作为后备方案，而且代码量还更大
