@@ -13,19 +13,23 @@ export MAKE_OPTS="-j$(nproc)"
 apt update && apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm
 ```
 
-## 安装指定版本 Python
-
-安装 pyenv
+## 安装 pyenv
 ```shell
 curl https://pyenv.run | bash
 ```
 
+修改启动项
+```shell
+nano ~/.bashrc
+```
 ```shell
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - bash)"
+eval "$(pyenv virtualenv-init -)"
 ```
 
+## 安装指定版本 Python
 ```
 PYTHON_VERSION="3.10.20"
 pyenv install $PYTHON_VERSION
