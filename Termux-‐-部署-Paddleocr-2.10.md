@@ -20,8 +20,14 @@ apt install -y libgl1 libx11-6 libglib2.0-0 libsm6 libxrender1 libxext6 libgomp1
 ```shell
 URL="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh"
 INSTALL_DIR="/root/miniconda3"
-
-wget -O- "$URL" | bash -s -- -b -p "$INSTALL_DIR" && "$INSTALL_DIR/bin/conda" init bash && source ~/.bashrc
+SCRIPT_NAME="miniconda_install.sh"
+# 1. 下载脚本到本地
+wget -O "$SCRIPT_NAME" "$URL"
+# 2. 运行安装、初始化并加载环境
+bash "$SCRIPT_NAME" -b -p "$INSTALL_DIR" && \
+"$INSTALL_DIR/bin/conda" init bash && \
+rm "$SCRIPT_NAME" && \
+source ~/.bashrc
 ```
 > URL 是版本
 > INSTALL_DIR 安装地址
