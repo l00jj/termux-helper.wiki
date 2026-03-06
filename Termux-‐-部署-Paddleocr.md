@@ -29,6 +29,11 @@ eval "$(pyenv init - bash)"
 eval "$(pyenv virtualenv-init -)"
 ```
 
+立刻重置环境
+```shell
+source ~/.bashrc
+```
+
 ## 安装指定版本 Python
 ```
 PYTHON_VERSION="3.10.20"
