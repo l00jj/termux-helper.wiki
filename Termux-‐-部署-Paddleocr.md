@@ -1,6 +1,6 @@
 # RapidOCR
 
-[RapidOCR](https://github.com/RapidAI/RapidOCR)[RapidOCR](https://github.com/RapidAI/RapidOCR)
+[RapidOCR](https://github.com/RapidAI/RapidOCR)
 
 一个基于 paddleocr 的 ONNX 量化推理方案
 
