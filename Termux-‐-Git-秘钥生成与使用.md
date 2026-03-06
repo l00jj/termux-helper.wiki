@@ -35,3 +35,7 @@ https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generati
 ## Github 中使用
 使用对应的 .pub 内容进行黏贴即可
 
+测试
+```shell
+git -T git@github.com
+```
