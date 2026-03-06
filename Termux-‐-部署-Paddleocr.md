@@ -34,13 +34,13 @@ eval "$(pyenv virtualenv-init -)"
 source ~/.bashrc
 ```
 
-## 安装指定版本 Python
+## 安装指定版本 Python 并指定该版本全局使用
 ```
-PYTHON_VERSION="3.10.20"
+PYTHON_VERSION="3.13.12"
 pyenv install $PYTHON_VERSION
 pyenv global $PYTHON_VERSION
 ```
-> 查询版本可以使用 pyenv install --list | grep "3.10"
+> 查询版本可以使用 pyenv install --list | grep "3."
 
 
 ## 安装 OpenCV
