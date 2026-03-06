@@ -7,6 +7,7 @@
 下载地址 https://github.com/termux/termux-app/releases/
 
 本流程参考版本 [v0.118.3](https://github.com/termux/termux-app/releases/tag/v0.118.3)
+P30Pro参考版本 [v0.119.0-beta.2](https://github.com/termux/termux-app/releases/tag/v0.119.0-beta.2)
 
 # 本体安装 SSH
 
