@@ -94,8 +94,7 @@ if grep -q "# >>> l00 Config Start >>>" "$TARGET_CONFIG"; then
 fi
 
 # 4. 将新配置追加到文件末尾
-# 先加换行符防止粘连，再追加内容
-echo -e "\n" >> "$TARGET_CONFIG"
+# （可选）先加换行符防止粘连，再追加内容 echo -e "\n" >> "$TARGET_CONFIG"
 cat "$TEMP_CONFIG" >> "$TARGET_CONFIG"
 
 # 清理临时文件并重载配置
