@@ -30,13 +30,11 @@ bash Miniconda3-latest-Linux-aarch64.sh
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/ && conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ && conda config --set show_channel_urls yes
 ```
 
-创建环境，官方 docker 同款
+建立环境
 ```shell
+# 创建环境，官方 docker 同款
 conda create -y -n venv python=3.10
-```
-
-激活环境
-```shell
+# 激活环境
 conda activate venv
 ```
 
