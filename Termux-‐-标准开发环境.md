@@ -42,29 +42,6 @@ pkg update && pkg install -y proot-distro expect
 
 ## 设置快捷栏
 
-打开配置文件
-```shell
-nano ~/.termux/termux.properties
-```
-
-修改和填入，修改后 ctrl + x 退出与保存，y + 回车
-```shell
-# 开启这个可以进入 temrux 时不默认开启键盘
-hide-soft-keyboard-on-startup = true
-
-# 注意JSON格式中空格与TAB单符并不一致，正确需使用“空格”
-# 自定义双层按钮
-extra-keys = [[ \
-    {macro: "CTRL c", display: "⌃C"}, \
-    {key: DRAWER, popup: ESC}, \
-    'HOME', 'UP', 'END', \
-    {key: ENTER, popup: {macro: "y ENTER", display: "y↲"}} \
-],[ \
-    {macro: "CTRL d", display: "⌃D"}, \
-    'CTRL', 'LEFT', 'DOWN', 'RIGHT', 'ALT' \
-]]
-```
-
 ```shell
 # 1. 定义路径变量
 TEMP_CONFIG="$HOME/termux_new_config"
@@ -101,13 +78,8 @@ cat "$TEMP_CONFIG" >> "$TARGET_CONFIG"
 [ -f "$TEMP_CONFIG" ] && rm "$TEMP_CONFIG"
 termux-reload-settings
 ```
-
-
-
-修改后可以重启或直接命令刷新
-```shell
-termux-reload-settings
-```
+> nano ~/.termux/termux.properties
+> 核对配置文件，修改和填入，修改后 ctrl + x 退出与保存，y + 回车
 
 ## 登录自启 SSH 与开屏信息
 
