@@ -18,7 +18,7 @@ apt update && apt install -y make build-essential libssl-dev zlib1g-dev libbz2-d
 curl https://pyenv.run | bash
 ```
 
-修改启动项
+修改启动项， ctrl+x 执行退出再摁 y 与 enter 保存
 ```shell
 nano ~/.bashrc
 ```
