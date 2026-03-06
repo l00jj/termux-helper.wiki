@@ -39,3 +39,9 @@ https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generati
 ```shell
 ssh -T git@github.com
 ```
+
+如果提交出现报错要求 user.email, user.name
+```shell
+git config --global user.email "p20pro@l00.com"
+git config --global user.name "p20pro"
+```
