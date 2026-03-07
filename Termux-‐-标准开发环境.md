@@ -20,9 +20,15 @@ P30Pro参考版本 [v0.119.0-beta.2](https://github.com/termux/termux-app/releas
 	3. 查询账户：输入 `whoami` ，显示如 `u0_a232`
 	4. 查询 IP： 输入 `ifconfig | grep inet` ，找到 IP（注意不是网关）
 	5. 启动 SSH：输入 `sshd -p 10022` 
+
 2. 电脑接入 Termux 的 SSH 
 	1. 终端输入`ssh u0_a232@192.168.31.109 -p 10022`
 	2. 输入密码
+
+如出现指纹问题，下面指令可以重置
+```shell
+ssh-keygen -R [192.168.31.109]:10022
+```
 
 *使用 top 查看会发现单端接入也会有两个 session，属于正常情况
 
