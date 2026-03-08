@@ -212,7 +212,7 @@ python -V
 apt install -y libgl1 libx11-6 libglib2.0-0 libsm6 libxrender1 libxext6 libgomp1 ccache
 ```
 
-*安装 opencv-python-headless 如使用 venv也不全局安装*
+安装 opencv-python-headless ，一般会自动找到轮子安装比较快速
 ```shell
 pip install opencv-python-headless --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
