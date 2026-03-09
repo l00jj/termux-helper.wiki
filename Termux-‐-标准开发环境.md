@@ -162,7 +162,7 @@ Host MyTermuxPhone
 # 基础开发环境
 
 ```shell
-apt update && apt install -y make build-essential clang cmake ninja
+apt update && apt install -y make build-essential clang cmake ninja-build
 ```
 
 # 安装 Nodejs
