@@ -127,7 +127,11 @@ lsb_release -a
 
 # 基础环境部署
 
-### 安装与配置 OpenSSH
+### 换源
+https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/
+> 较为复杂，如果不是很慢可以不换
+
+### 安装必要应用
 ```shell
 apt update && apt install -y openssh-server psmisc git curl
 ```
@@ -145,7 +149,7 @@ bash remote-ssh-boot.sh
 ### 远程开发
 主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号。使用 vscode 的远程 ssh 进入 ubuntu 并不能通过 termux 环境，只能直接在 ubuntu 中建立 ssh 进入。
 
-配置 Remote-SSH
+电脑或其他接入端配置 Remote-SSH
 ```
 # p20 termux 远程
 Host MyTermuxPhone
@@ -155,21 +159,11 @@ Host MyTermuxPhone
 ```
 
 
+# 基础开发环境
 
-
-
-# 配置基础环境
-
-## 换源
-https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/
-> 较为复杂，如果不是很慢可以不换
-
-## 开发环境
 ```shell
 apt update && apt install -y make build-essential clang cmake ninja
 ```
-
-
 
 # 安装 Nodejs
 
