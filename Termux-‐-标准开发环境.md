@@ -123,27 +123,13 @@ proot-distro login ubuntu
 lsb_release -a
 ```
   
-# 配置基础环境
-
-## 换源
-https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/
-> 较为复杂，如果不是很慢可以不换
-
-## 开发环境
-```shell
-apt update && apt install -y make build-essential git curl 
-```
 
 
+# 基础环境部署
 
-# 远程开发环境部署搭建
-
-主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号
-
-由于需要用到 nodejs 而且 ssh 进入的是 termux 本体，并不是 ubuntu ，所以需要在 ubuntu 内在建立一个 ssh 服务进行接入。
 ### 安装与配置 OpenSSH
 ```shell
-apt update && apt install -y openssh-server psmisc
+apt update && apt install -y openssh-server psmisc git curl
 ```
 
 ### 启动器下载与创建必要文件夹
@@ -156,13 +142,31 @@ curl -fSSLo remote-ssh-boot.sh https://raw.githubusercontent.com/l00jj/termux-he
 bash remote-ssh-boot.sh
 ```
 
-### 配置 Remote-SSH
+### 远程开发
+主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号。使用 vscode 的远程 ssh 进入 ubuntu 并不能通过 termux 环境，只能直接在 ubuntu 中建立 ssh 进入。
+
+配置 Remote-SSH
 ```
 # p20 termux 远程
 Host MyTermuxPhone
 	HostName 192.168.31.183
 	User root
 	Port 10066
+```
+
+
+
+
+
+# 配置基础环境
+
+## 换源
+https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/
+> 较为复杂，如果不是很慢可以不换
+
+## 开发环境
+```shell
+apt update && apt install -y make build-essential clang cmake ninja
 ```
 
 
