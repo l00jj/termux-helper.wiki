@@ -56,3 +56,8 @@ git config --global user.name "p20pro"
 ```shell
 chmod 600 /etc/ssh/ssh_host_ed25519_key
 ```
+
+遇到 `No ED25519 host key is known for github.com and you have requested strict checking. Host key verification failed.`
+```
+ssh-keygen -R github.com
+```
