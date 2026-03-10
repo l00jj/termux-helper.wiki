@@ -18,8 +18,17 @@ Host github.com
     User git
     IdentityFile /etc/ssh/ssh_host_ed25519_key  # 可换需要的秘钥（非pub文件）
     IdentitiesOnly yes
-    StrictHostKeyChecking yes  # no 可以避免首次连接询问 yes/no (测试环境用)
+    StrictHostKeyChecking no
 ```
+
+
+StrictHostKeyChecking | 行为模式 | 安全等级 | 适用场景
+-- | -- | -- | --
+yes | 绝对信任。如果指纹不在 known_hosts 中，或者指纹对不上，直接报错退出，拒绝连接。 | 最高 | 正式环境、涉及核心代码同步。
+no | 自动信任。如果指纹不在，会自动将其加入 known_hosts 并继续连接；如果指纹对不上，会发出警告。 | 较低 | 自动化脚本、频繁重装的开发容器（如 Proot/Docker）。
+ask (默认) | 询问用户。弹出提示问你 yes/no，得到允许后才写入并连接。 | 中等 | 手动操作终端。
+
+
 
 ## ssh 的位置
 ```shell
