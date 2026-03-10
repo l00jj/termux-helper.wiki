@@ -46,61 +46,15 @@ termux-change-repo
 pkg update && pkg install -y proot-distro expect
 ```
 
-## 设置快捷栏
-
-```shell
-# 1. 定义路径变量
-TEMP_CONFIG="$HOME/termux_new_config"
-TARGET_CONFIG="$HOME/.termux/termux.properties"
-
-# 2. 准备新配置的临时文件内容
-cat << 'EOF' > "$TEMP_CONFIG"
-# >>> l00 Config Start >>>
-# 开启这个可以进入 temrux 时不默认开启键盘
-hide-soft-keyboard-on-startup = true
-# 自定义双层按钮
-extra-keys = [[ \
-    {macro: "CTRL c", display: "⌃C"}, \
-    {key: DRAWER, popup: ESC}, \
-    'HOME', 'UP', 'END', \
-    {key: ENTER, popup: {macro: "y ENTER", display: "y↲"}} \
-],[ \
-    {macro: "CTRL d", display: "⌃D"}, \
-    'CTRL', 'LEFT', 'DOWN', 'RIGHT', 'ALT' \
-]]
-# <<< l00 Config End <<<
-EOF
-
-# 3. 如果存在旧块，则整块删除
-if grep -q "# >>> l00 Config Start >>>" "$TARGET_CONFIG"; then
-    sed -i '/# >>> l00 Config Start >>>/,/# <<< l00 Config End <<</d' "$TARGET_CONFIG"
-fi
-
-# 4. 将新配置追加到文件末尾
-# （可选）先加换行符防止粘连，再追加内容 echo -e "\n" >> "$TARGET_CONFIG"
-cat "$TEMP_CONFIG" >> "$TARGET_CONFIG"
-
-# 清理临时文件并重载配置
-[ -f "$TEMP_CONFIG" ] && rm "$TEMP_CONFIG"
-termux-reload-settings
-```
-> nano ~/.termux/termux.properties
-> 核对配置文件，修改和填入，修改后 ctrl + x 退出与保存，y + 回车
-
 ## 登录自启 SSH 与开屏信息
 
 下载 SSH 自启动脚本
 ```shell
-curl -o ~/l00-termux-start.sh "https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/shell/l00-termux-start.sh?new"
+curl -fL "https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/shell/l00-termux-init.sh" | bash
 ```
-
-修改自启配置文件 `~/.bashrc` ，自启刚刚下载的文件
-```shell
-grep -q "# >>> l00 Init Start >>>" ~/.bashrc && \
-sed -i '/# >>> l00 Init Start >>>/,/# <<< l00 Init End <<</c\# >>> l00 Init Start >>>\nbash ~/l00-termux-start.sh\n# <<< l00 Init End <<<' ~/.bashrc || \
-echo -e '\n# >>> l00 Init Start >>>\nbash ~/l00-termux-start.sh\n# <<< l00 Init End <<<\n' >> ~/.bashrc
-```
-（可选）确认是否正确写入 `nano ~/.bashrc`
+> nano ~/.bashrc
+> nano ~/.termux/termux.properties
+> 核对配置文件，修改和填入，修改后 ctrl + x 退出与保存，y + 回车
 
 
 # 安装 Ubuntu （proot-distro）
