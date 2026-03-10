@@ -10,7 +10,7 @@ nano /etc/ssh/ssh_config
 Host github.com
     HostName github.com
     User git
-    IdentityFile /etc/ssh/ssh_host_ed25519_key  # <--- 可换需要的秘钥
+    IdentityFile /etc/ssh/ssh_host_ed25519_key  # 可换需要的秘钥（非pub文件）
     IdentitiesOnly yes
     StrictHostKeyChecking yes  # no 可以避免首次连接询问 yes/no (测试环境用)
 ```
