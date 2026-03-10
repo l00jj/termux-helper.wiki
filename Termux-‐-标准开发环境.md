@@ -50,7 +50,7 @@ pkg update && pkg install -y proot-distro expect
 
 下载 SSH 自启动脚本
 ```shell
-curl -fL "https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/shell/l00-termux-init.sh" | bash
+curl -fL https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/shell/termux-init.sh | bash
 ```
 > nano ~/.bashrc  
 > nano ~/.termux/termux.properties  
@@ -83,8 +83,9 @@ apt update && apt install -y openssh-server psmisc git curl
 
 ### 启动器下载与创建必要文件夹
 ```shell
-curl -fSSLo remote-ssh-boot.sh https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/remote-ssh/remote-ssh-boot.sh && chmod +x remote-ssh-boot.sh && mkdir -p /run/sshd
+curl -fL https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/remote-ssh/remote-ssh-init.sh | bash
 ```
+
 
 ### 日常启动
 ```shell
