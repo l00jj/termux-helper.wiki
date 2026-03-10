@@ -64,19 +64,10 @@ curl -fL "https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/
 安装 Ubuntu
 ```shell
 proot-distro install ubuntu
-```
-> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[Termux ‐ 指定版本安装 Ubuntu Debian]]
-  
-启动 Ubuntu
-```shell
 proot-distro login ubuntu
 ```
-  
-*查看当前 Ubuntu 版本
-```shell
-lsb_release -a
-```
-  
+> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[Termux ‐ 指定版本安装 Ubuntu Debian]]
+> lsb_release -a
 
 
 # 基础环境部署
