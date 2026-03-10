@@ -12,7 +12,7 @@
 比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
 
 ```shell
-mkdir -p /root/.sshd
+mkdir -p /root/.ssh
 nano /etc/ssh/ssh_config
 ```
 ```txt
