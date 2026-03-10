@@ -52,9 +52,9 @@ pkg update && pkg install -y proot-distro expect
 ```shell
 curl -fL "https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/shell/l00-termux-init.sh" | bash
 ```
-> nano ~/.bashrc
-> nano ~/.termux/termux.properties
-> 核对配置文件，修改和填入，修改后 ctrl + x 退出与保存，y + 回车
+> nano ~/.bashrc  
+> nano ~/.termux/termux.properties  
+> 核对配置文件，修改和填入，修改后 ctrl + x 退出与保存，y + 回车  
 
 
 # 安装 Ubuntu （proot-distro）
