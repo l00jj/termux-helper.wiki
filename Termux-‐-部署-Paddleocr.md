@@ -143,12 +143,12 @@ conda create -y -n venv python=3.10
 conda activate venv
 ```
 
-## 非启动自动进入
+## 设置非自启动
 ```shell
 conda config --set auto_activate_base false
 ```
 
-* 如果需要自动进入 *
+**如果需要自动进入**
 修改 nano ~/.bashrc
 ```shell
 conda activate venv
