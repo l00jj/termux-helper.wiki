@@ -21,7 +21,7 @@ Host github.com
     User git
     IdentityFile /etc/ssh/ssh_host_ed25519_key  # 可换需要的秘钥（非pub文件）
     IdentitiesOnly yes
-    StrictHostKeyChecking accept-new
+    StrictHostKeyChecking ask
 ```
 
 
@@ -33,7 +33,6 @@ no 自动信任。如果指纹不在，会自动将其加入 known_hosts 并继�
 
 ask (默认) 询问用户。弹出提示问你 yes/no，得到允许后才写入并连接。
 
-ccept-new 如果是第一次连接（不在 known_hosts 里），它会自动信任并写入，不会报错；但如果以后 GitHub 的指纹变了（可能遭遇中间人攻击），它依然会拦截报错。这在你这种经常变动的容器开发环境下是“黄金平衡点”。
 
 
 ## ssh 的位置
