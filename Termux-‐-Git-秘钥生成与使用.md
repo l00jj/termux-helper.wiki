@@ -1,7 +1,13 @@
 # Ubuntu 环境
 
+## 注意事项
+因为目前的环境并不是真正的 Ubuntu，所以 Git 默认找的是一个 /root/.ssh 的路径，但这个路径并不存在
+路径 /root/.ssh 默认不存在，但生成新秘钥会默认生成
+路径 /etc/ssh/ssh_config 优先级最高，所以该路径 ssh_config 的优先级高于 /root/.ssh/ssh_config
+
+
 ## 使用秘钥
-因为目前的环境并不是真正的 Ubuntu，所以 Git 默认找的是一个 /root/.ssh 的路径，这个路径默认是不存在的（生成了秘钥会自动生成一个 /root/.ssh），所以需要把秘钥转移到这个路径才有效，但这样后期添加秘钥也是非常麻烦。比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
+比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
 
 ```shell
 nano /etc/ssh/ssh_config
