@@ -12,7 +12,7 @@ Host github.com
     User git
     IdentityFile /etc/ssh/ssh_host_ed25519_key  # <--- 可换需要的秘钥
     IdentitiesOnly yes
-    StrictHostKeyChecking no  # <--- 避免首次连接询问 yes/no (测试环境用)
+    StrictHostKeyChecking yes  # no 可以避免首次连接询问 yes/no (测试环境用)
 ```
 
 ## ssh 的位置
