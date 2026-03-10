@@ -25,11 +25,13 @@ Host github.com
 ```
 
 
-StrictHostKeyChecking | 行为模式 | 安全等级 | 适用场景
--- | -- | -- | --
-yes | 绝对信任。如果指纹不在 known_hosts 中，或者指纹对不上，直接报错退出，拒绝连接。 | 最高 | 正式环境、涉及核心代码同步。
-no | 自动信任。如果指纹不在，会自动将其加入 known_hosts 并继续连接；如果指纹对不上，会发出警告。 | 较低 | 自动化脚本、频繁重装的开发容器（如 Proot/Docker）。
-ask (默认) | 询问用户。弹出提示问你 yes/no，得到允许后才写入并连接。 | 中等 | 手动操作终端。
+StrictHostKeyChecking
+
+yes 如果指纹不在 known_hosts 中，或者指纹对不上，直接报错退出，需要原始手动写入拒。
+
+no 自动信任。如果指纹不在，会自动将其加入 known_hosts 并继续连接；如果指纹对不上，会发出警告。适合自动化脚本、频繁重装的开发容器（如 Proot/Docker）。
+
+ask (默认) 询问用户。弹出提示问你 yes/no，得到允许后才写入并连接。
 
 StrictHostKeyChecking accept-new 的妙处：如果是第一次连接（不在 known_hosts 里），它会自动信任并写入，不会报错；但如果以后 GitHub 的指纹变了（可能遭遇中间人攻击），它依然会拦截报错。这在你这种经常变动的容器开发环境下是“黄金平衡点”。
 
