@@ -62,8 +62,8 @@ ssh -T git@github.com
 
 如果提交出现报错要求 user.email, user.name
 ```shell
-git config --global user.email "p20pro@l00.com"
-git config --global user.name "p20pro"
+git config --global user.email "@l00.com"
+git config --global user.name ""
 ```
 
 如果直接内容拷贝的秘钥，还会遇到权限问题，不允许任何人都能读的权限秘钥
