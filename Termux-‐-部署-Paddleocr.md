@@ -133,6 +133,7 @@ source ~/.bashrc
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 ```
+> 如果不切换需要根据提示使用官方源
 
 建立环境
 ```shell
@@ -142,16 +143,21 @@ conda create -y -n venv python=3.10
 conda activate venv
 ```
 
-## 启动自动进入
+## 非启动自动进入
 ```shell
-nano ~/.bashrc
+conda config --set auto_activate_base false
 ```
+
+* 如果需要自动进入 *
+修改 nano ~/.bashrc
 ```shell
 conda activate venv
 ```
 
 ## 安装飞桨
 ```shell
+conda activate venv
+
 # 换源
 pip config set global.index-url https://mirrors.aliyun.com/pypi/simple/
 
