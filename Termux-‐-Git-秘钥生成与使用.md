@@ -18,7 +18,7 @@ Host github.com
     User git
     IdentityFile /etc/ssh/ssh_host_ed25519_key  # 可换需要的秘钥（非pub文件）
     IdentitiesOnly yes
-    StrictHostKeyChecking no
+    StrictHostKeyChecking yes
 ```
 
 
