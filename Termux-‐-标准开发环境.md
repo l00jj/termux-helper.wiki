@@ -81,15 +81,14 @@ https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/
 apt update && apt install -y openssh-server psmisc git curl
 ```
 
-### 启动器下载与创建必要文件夹
+### 一键初始化
 ```shell
 curl -fL https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/remote-ssh/remote-ssh-init.sh | bash
 ```
 
-
 ### 日常启动
 ```shell
-bash remote-ssh-boot.sh
+bash ~/boot-ssh.sh
 ```
 
 ### 远程开发
