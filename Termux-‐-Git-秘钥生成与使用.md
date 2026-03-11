@@ -30,7 +30,6 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
 
 ```shell
-mkdir -p /root/.ssh
 nano /etc/ssh/ssh_config
 ```
 ```txt
@@ -74,4 +73,9 @@ ssh -T git@github.com
 遇到 `No ED25519 host key is known for github.com and you have requested strict checking. Host key verification failed.`
 ```
 ssh-keygen -R github.com
+```
+
+创建 ~/.ssh
+```shell
+mkdir -p /root/.ssh
 ```
