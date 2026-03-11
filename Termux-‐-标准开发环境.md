@@ -1,6 +1,4 @@
-# Termux - 标准开发环境
-
-注意事项
+# 注意事项
 
 1. macOS 环境下，终端需要设置 option 为 mate 键才能在 nano 中使用set mark 功能
 
