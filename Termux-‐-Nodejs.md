@@ -45,17 +45,24 @@ pkg install -y nodejs-lts
 # 下载
 curl -Lo ~/nodejs.deb [URL]
 # 安装
-pkg install ~/nodejs.deb
+pkg install -y ~/nodejs.deb
 ```
 
 
-**Ubuntu 环境接入**
+Ubuntu 环境接入
 ```shell
-sed -i '/# Nodejs start/,/# Nodejs end/d' ~/.bashrc
-cat <<'EOF' | tee -a ~/.bashrc
-# Nodejs start
-export NODE_HOME=/data/data/com.termux/files/home/node-v22.16.0-linux-arm64/bin/
-# Nodejs end
+# 1. 找到 node 路径存入临时变量
+TMP_NODEJS_PATH=$(dirname $(type -p node))
+
+# 2. 先清理旧块
+sed -i '/# Nodejs Init >>>>>/,/# Nodejs Init <<<<</d' ~/.bashrc
+
+# 3. 去掉 EOF 的单引号，允许变量在这里被解析
+cat <<EOF | tee -a ~/.bashrc
+# Nodejs Init >>>>>
+export NODE_HOME=$TMP_NODEJS_PATH
+export PATH=\$NODE_HOME:\$PATH
+# Nodejs Init <<<<<
 EOF
 ```
 
