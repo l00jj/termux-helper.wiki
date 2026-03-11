@@ -29,8 +29,11 @@ node -v && npm -v && node -e "console.log(process.platform, process.platform ===
 # 方案二：桥接 Termux 中的 Nodejs
 
 ✅ ndk 编译的 nodejs 基本得到功能更完善  
+✅ 全局的 nodejs 都是一版本不需要反复各个安装  
 ❌ 特殊功能存在路径问题需要单独处理  
+❌ 容易导致 termux 的路径传入到 ubuntu 中  
 ❌ 安装不方便且版本重装麻烦  
+
 
 
 ### 安装
