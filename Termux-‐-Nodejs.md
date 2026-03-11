@@ -68,7 +68,7 @@ sed -i '/# Nodejs Init >>>>>/,/# Nodejs Init <<<<</d' "$UBUNTU_BASHRC"
 cat <<EOF >> "$UBUNTU_BASHRC"
 # Nodejs Init >>>>>
 export NODE_HOME=$TMP_NODEJS_PATH
-export PATH=\$NODE_HOME:\$PATH
+export PATH=\$PATH:\$NODE_HOME
 # Nodejs Init <<<<<
 EOF
 ```
