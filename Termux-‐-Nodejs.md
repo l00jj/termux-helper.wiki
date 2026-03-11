@@ -53,12 +53,19 @@ Ubuntu 环境接入
 ```shell
 # 1. 找到 node 路径存入临时变量
 TMP_NODEJS_PATH=$(dirname $(type -p node))
+UBUNTU_BASHRC="/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/ubuntu/root/.bashrc"
 
-# 2. 先清理旧块
-sed -i '/# Nodejs Init >>>>>/,/# Nodejs Init <<<<</d' ~/.bashrc
+# 2. 检查文件是否存在
+if [ ! -f "$UBUNTU_BASHRC" ]; then
+    echo "找不到 Ubuntu 配置文件，请核实路径！"
+    exit 1
+fi
+
+# 3. 先清理旧块
+sed -i '/# Nodejs Init >>>>>/,/# Nodejs Init <<<<</d' "$UBUNTU_BASHRC"
 
 # 3. 去掉 EOF 的单引号，允许变量在这里被解析
-cat <<EOF | tee -a ~/.bashrc
+cat <<EOF >> "$UBUNTU_BASHRC"
 # Nodejs Init >>>>>
 export NODE_HOME=$TMP_NODEJS_PATH
 export PATH=\$NODE_HOME:\$PATH
