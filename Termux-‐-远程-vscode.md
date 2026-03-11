@@ -1,7 +1,18 @@
-# Git 常见问题
+
+### 远程开发
+主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号。使用 vscode 的远程 ssh 进入 ubuntu 并不能通过 termux 环境，只能直接在 ubuntu 中建立 ssh 进入。
+
+电脑或其他接入端配置 Remote-SSH
+```
+# p20 termux 远程
+Host MyTermuxPhone
+	HostName 192.168.31.183
+	User root
+	Port 10088
+```
 
 
-### 远程仓库同步修改问题
+### Git 远程仓库同步修改问题
 
 如果远程手机上仓库只是拉取没有提交功能那么比较麻烦一些，需要处理分支问题，下面是比较简单的两个方法
 
