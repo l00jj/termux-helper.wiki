@@ -51,8 +51,7 @@ curl -Lo ~/nodejs.deb [URL]
 pkg install -y ~/nodejs.deb
 ```
 
-
-Ubuntu 环境接入
+Termux 中修改 Ubuntu 环境的启动变量
 ```shell
 # 1. 找到 node 路径存入临时变量
 TMP_NODEJS_PATH=$(dirname $(type -p node))
