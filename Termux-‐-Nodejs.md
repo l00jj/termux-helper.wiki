@@ -41,7 +41,7 @@ node -v && npm -v && node -e "console.log(process.platform, process.platform ===
 安装固定版本，到 [清华源](https://mirrors.tuna.tsinghua.edu.cn/termux/termux-packages-24/pool/main/n/nodejs-lts/) 或者搜索社区版本  
 ```shell
 # 下载
-curl -Lo ~/nodejs.deb [URL]
+curl -Lo ~/nodejs.deb https://github.com/l00jj/termux-helper/releases/download/mirrors/nodejs-lts_24.13.0-1_aarch64.deb
 # 安装
 pkg install -y ~/nodejs.deb
 ```
