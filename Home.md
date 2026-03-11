@@ -91,15 +91,3 @@ curl -fL https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/r
 ```shell
 bash ~/boot-ssh.sh
 ```
-
-### 远程开发
-主要针对远程直接控制 ubuntu 环境，使用 vscode 的 Remote-ssh 插件，在左下角 >< 符号。使用 vscode 的远程 ssh 进入 ubuntu 并不能通过 termux 环境，只能直接在 ubuntu 中建立 ssh 进入。
-
-电脑或其他接入端配置 Remote-SSH
-```
-# p20 termux 远程
-Host MyTermuxPhone
-	HostName 192.168.31.183
-	User root
-	Port 10088
-```
