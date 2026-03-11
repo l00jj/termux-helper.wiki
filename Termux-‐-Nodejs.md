@@ -67,8 +67,10 @@ sed -i '/# Nodejs Init >>>>>/,/# Nodejs Init <<<<</d' "$UBUNTU_BASHRC"
 # 3. 去掉 EOF 的单引号，允许变量在这里被解析
 cat <<EOF >> "$UBUNTU_BASHRC"
 # Nodejs Init >>>>>
-export NODE_HOME=$TMP_NODEJS_PATH
-export PATH=\$PATH:\$NODE_HOME
+alias node='$TMP_NODEJS_PATH/node'
+alias npm='$TMP_NODEJS_PATH/npm'
+alias npx='$TMP_NODEJS_PATH/npx'
+alias pnpm='$TMP_NODEJS_PATH/pnpm'
 # Nodejs Init <<<<<
 EOF
 ```
