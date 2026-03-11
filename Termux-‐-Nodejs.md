@@ -38,12 +38,7 @@ node -v && npm -v && node -e "console.log(process.platform, process.platform ===
 
 ### 安装
 
-使用最新的 lts 版本（termux 官方只维护 lts 与 latest 各一个版本）
-```shell
-pkg install -y nodejs-lts
-```
-
-如果需要安装固定版本，到 [清华源](https://mirrors.tuna.tsinghua.edu.cn/termux/termux-packages-24/pool/main/n/nodejs-lts/) 或者搜索社区版本  
+安装固定版本，到 [清华源](https://mirrors.tuna.tsinghua.edu.cn/termux/termux-packages-24/pool/main/n/nodejs-lts/) 或者搜索社区版本  
 ```shell
 # 下载
 curl -Lo ~/nodejs.deb [URL]
@@ -84,7 +79,6 @@ EOF
 
 
 
-
 ### 审核 Termux 中的 Nodejs
 
 Termux 中 Nodejs 的两处仓库
@@ -94,6 +88,11 @@ Termux 中 Nodejs 的两处仓库
 
 原理是在官方包被编译解包前后，修改指定未知的信息打通底层，里面的 .patch 文件就是修改的 diff 记录  
 不放心可以找 AI 进行安全审计  
+
+termux 官方只维护 lts(nodejs-lts) 与 latest(nodejs) 各一个版本
+```shell
+pkg install -y nodejs-lts
+```
 
 
 
