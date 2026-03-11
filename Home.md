@@ -101,5 +101,5 @@ bash ~/boot-ssh.sh
 Host MyTermuxPhone
 	HostName 192.168.31.183
 	User root
-	Port 10066
+	Port 10088
 ```
