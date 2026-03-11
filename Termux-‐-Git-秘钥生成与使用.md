@@ -8,7 +8,25 @@
 路径 /etc/ssh/ssh_config 优先级最高，所以该路径 ssh_config 的优先级高于 /root/.ssh/ssh_config
 
 
-## 使用秘钥
+## 生成秘钥
+
+直接填写
+```shell
+nano /etc/ssh/ssh_host_ed25519_key
+```
+
+可以直接内容拷贝秘钥和公钥，但使用会有权限问题，需要秘钥只读，故需要修改权限
+```shell
+chmod 600 /etc/ssh/ssh_host_ed25519_key
+```
+
+直接生成（邮箱可换成任何标记），位置会在生成后提示，默认 /root/.ssh
+```shell
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+
+## Git 使用秘钥
 比较简单的办法就是直接修改 ssh_config 让 ssh 直接去用指定的秘钥
 
 ```shell
@@ -23,16 +41,17 @@ Host github.com
     IdentitiesOnly yes
     StrictHostKeyChecking ask
 ```
+> StrictHostKeyChecking:  
+> yes 如果 known_hosts 中指纹对不上，直接报错退出，需要原始手动写入；  
+> no 自动信任，就算指纹不在也将其加入 known_hosts 并继续连接，当指纹对不上会发出警告，但也会通过；  
+> ask (默认) 弹出提示问你 yes/no，允许后才写入并连接；  
 
 
-StrictHostKeyChecking
-
-yes 如果指纹不在 known_hosts 中，或者指纹对不上，直接报错退出，需要原始手动写入拒。
-
-no 自动信任。如果指纹不在，会自动将其加入 known_hosts 并继续连接；如果指纹对不上，会发出警告。适合自动化脚本、频繁重装的开发容器（如 Proot/Docker）。
-
-ask (默认) 询问用户。弹出提示问你 yes/no，得到允许后才写入并连接。
-
+如果提交出现报错要求 user.email, user.name
+```shell
+git config --global user.email "@l00.com"
+git config --global user.name ""
+```
 
 
 ## ssh 的位置
@@ -45,30 +64,11 @@ ls /etc/ssh
 cat ssh_host_ed25519_key.pub
 ```
 
-## 生成秘钥
-后面的邮箱实际可以换成任何标记
-```shell
-ssh-keygen -t ed25519 -C "your_email@example.com"
-```
-https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key
-
-## Github 中使用
-使用对应的 .pub 内容进行黏贴即可
+## 其他功能
 
 测试
 ```shell
 ssh -T git@github.com
-```
-
-如果提交出现报错要求 user.email, user.name
-```shell
-git config --global user.email "@l00.com"
-git config --global user.name ""
-```
-
-如果直接内容拷贝的秘钥，还会遇到权限问题，不允许任何人都能读的权限秘钥
-```shell
-chmod 600 /etc/ssh/ssh_host_ed25519_key
 ```
 
 遇到 `No ED25519 host key is known for github.com and you have requested strict checking. Host key verification failed.`
