@@ -28,31 +28,26 @@ node -v && npm -v && node -e "console.log(process.platform, process.platform ===
 
 # 方案二：桥接 Termux 中的 Nodejs
 
-✅ 基本得到功能更完善的 nodejs  
+✅ ndk 编译的 nodejs 基本得到功能更完善  
 ❌ 特殊功能存在路径问题需要单独处理  
 ❌ 安装不方便且版本重装麻烦  
 
 
+### 安装
 
-### 正常用的 node
+使用最新的 lts 版本（termux 官方只维护 lts 与 latest 各一个版本）
 ```shell
-# termux 提供的 node 是使用 ndk 编译，底层直接使用安卓的库
 pkg install -y nodejs-lts
 ```
 
-
-> 由于 ubuntu 不完整，无法解压 xz，所以需要在 termux 中解压，然后软链接到 ubuntu 中使用，也可以通过 termux 的环境穿透到 ubuntu
-> 兜底方案可以使用预制包 pkg install -y nodejs-lts 
-
+如果需要安装固定版本，到 [清华源](https://mirrors.tuna.tsinghua.edu.cn/termux/termux-packages-24/pool/main/n/nodejs-lts/) 或者搜索社区版本  
 ```shell
-# https://nodejs.cn/en/download
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-
-\. "$HOME/.nvm/nvm.sh"
-
-nvm install 22.16.0
-# 最后会安装失败，但只需要其解压即可，在 ubuntu 中直接使用
+# 下载
+curl -o ~/nodejs.deb [URL]
+# 安装
+pkg install ~/nodejs.deb
 ```
+
 
 **Ubuntu 环境接入**
 ```shell
@@ -65,6 +60,17 @@ EOF
 ```
 
 
+
+
+### 审核 Termux 中的 Nodejs
+
+Termux 中 Nodejs 的两处仓库
+
+[nodejs-lts](https://github.com/termux/termux-packages/tree/master/packages/nodejs-lts)  
+[nodejs](https://github.com/termux/termux-packages/tree/master/packages/nodejs)  
+
+原理是在官方包被编译解包前后，修改指定未知的信息打通底层，里面的 .patch 文件就是修改的 diff 记录  
+不放心可以找 AI 进行安全审计  
 
 
 
