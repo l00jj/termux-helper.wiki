@@ -31,5 +31,5 @@ git pull         # 拉取远程
 
 ### 删除 .gitignore 中忽略的文件
 ```shell
-git rm -r --cached .
+git rm --cached $(git ls-files -i --exclude-standard)
 ```
