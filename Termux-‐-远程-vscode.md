@@ -18,7 +18,7 @@ Host MyTermuxPhone
 
 方法一：先隐藏拉取再还原
 ```shell
-git stash        # 把本地修改暂时藏起来
+git stash        # 把本地未 commit 的变动暂时藏起来
 git pull         # 放心拉取远程代码
 git stash pop    # 把藏起来的修改拿出来合并
 ```
