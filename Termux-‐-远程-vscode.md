@@ -28,3 +28,8 @@ git stash pop    # 把藏起来的修改拿出来合并
 git checkout .   # 撤销所有本地修改
 git pull         # 拉取远程
 ```
+
+### 删除 .gitignore 中忽略的文件
+```shell
+git rm -r --cached .
+```
