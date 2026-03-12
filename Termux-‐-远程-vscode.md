@@ -29,6 +29,13 @@ git checkout .   # 撤销所有本地修改
 git pull         # 拉取远程
 ```
 
+### 展示仓库中的路径
+```shell
+git ls-tree -r origin/main --name-only | grep ./ # 展示远端路径
+git ls-files ./ # 展示本地路径
+```
+
+
 ### 删除 .gitignore 中忽略的文件
 ```shell
 git ls-files -i --exclude-standard -z | xargs -0 git rm --cached
