@@ -97,9 +97,33 @@ pkg install -y nodejs-lts
 
 
 
+### better-sqlite3
 
+总体的思路是把 better-sqlite3 装到 Termux 的环境下，然后路径穿透到 Ubuntu 里面用
 
+Termux 安装
+```
+pkg install nodejs python make clang binutils
+# 把 NDK 路径隐藏
+export GYP_DEFINES="android_ndk_path=''"
+# 全局安装
+npm install -g better-sqlite3
+```
 
+进入 Ubuntu 内的项目内
+```
+export NODE_PATH=$(npm root -g)
+export GYP_DEFINES="android_ndk_path=''"
+npm link better-sqlite3
+```
+
+重启测试
+```
+// node 命令行内
+const Database = require('better-sqlite3');
+const db = new Database(':memory:');
+console.log(db.prepare("SELECT 'Success' AS message").get());
+```
 
 
 
