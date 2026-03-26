@@ -99,6 +99,8 @@ pkg install -y nodejs-lts
 
 ### better-sqlite3
 
+参考: https://github.com/WiseLibs/better-sqlite3/issues/857#event-7228677883
+
 总体的思路是把 better-sqlite3 装到 Termux 的环境下，然后路径穿透到 Ubuntu 里面用
 
 Termux 安装
