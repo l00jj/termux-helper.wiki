@@ -16,17 +16,17 @@ Host MyTermuxPhone
 
 如果远程手机上仓库只是拉取没有提交功能那么比较麻烦一些，需要处理分支问题，下面是比较简单的两个方法
 
-方法一：先隐藏拉取再还原
+方法一：直接覆盖
+```shell
+git checkout .   # 撤销所有本地修改
+git pull         # 拉取远程
+```
+
+方法二：先隐藏拉取再还原
 ```shell
 git stash        # 把本地未 commit 的变动暂时藏起来
 git pull         # 放心拉取远程代码
 git stash pop    # 把藏起来的修改拿出来合并
-```
-
-方法二：直接覆盖
-```shell
-git checkout .   # 撤销所有本地修改
-git pull         # 拉取远程
 ```
 
 ### 展示仓库中的路径
