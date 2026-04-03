@@ -22,3 +22,13 @@ mkdir -p ~/aitouch
 ```shell
 rm -rf /path/to/directory
 ```
+
+#### 开通 adb 无线
+```shell
+(cd /.../android-tools && npm run adb_over_tcp)
+```
+
+#### 充电亮屏
+```shell
+adb -s 127.0.0.1:5555 shell svc power stayon true
+```
