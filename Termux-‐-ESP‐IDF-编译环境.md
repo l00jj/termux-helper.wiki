@@ -162,11 +162,11 @@ idf.py menuconfig
 ##### 修改 Flash 大小
 找到 `Top → Serial flasher config → Channel for console output`  
 - 设置 `Flash size (4 MB)`  
-- 开启 `Detect flash size when flashing bootloader`  
+- 【可选，建议关闭，开启后合并需要指定大小，因为没有接入硬件系统不知道】开启 `Detect flash size when flashing bootloader`  
 ##### 其他
 
 省电  
-`Component config → Power Management`  
+`Top → Component config → Power Management`  
 设置 `[*] Place Power Management module functions in IRAM` 把调节函数放内存
 设置 `[*] Support for power management` 开启电源管理  
 设置 `[*] Enable dynamic frequency scaling (DFS) at startup` 允许动态调节CPU频率   
@@ -183,5 +183,6 @@ idf_build_set_property(MINIMAL_BUILD ON)
 
 ```
 idf.py build
-(cd build && idf.py merge_bin --output-file flash_all.bin)
+
+(cd build && exec esptool.py --chip esp32s3 merge_bin -o ../build-merge-bin/flash_all.bin @flash_args)
 ```
