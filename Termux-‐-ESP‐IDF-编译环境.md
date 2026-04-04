@@ -160,7 +160,7 @@ idf.py menuconfig
 把 `Channel for console output (Default: UART0)` 改成  
 `Channel for console output (USB Serial/JTAG Controller)`
 ##### 修改 Flash 大小
-找到 `Top → Serial flasher config → Channel for console output`  
+找到 `Top → Serial flasher config`  
 - 设置 `Flash size (4 MB)`  
 - 【可选，建议关闭，开启后合并需要指定大小，因为没有接入硬件系统不知道】开启 `Detect flash size when flashing bootloader`  
 ##### 其他
