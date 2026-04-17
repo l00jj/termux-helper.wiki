@@ -59,6 +59,8 @@ unset CPATH
 unset LIBRARY_PATH
 # 使用 Python 虚拟环境
 source ~/venv/llm-env/bin/activate
+# 添加 llama.cpp 的执行路径
+export PATH="$PATH:$HOME/llama.cpp/build/bin"
 EOF
 
 # 4. 刷新
