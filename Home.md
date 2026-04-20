@@ -13,7 +13,7 @@
 
 # 本体安装 SSH
 
-本体环境与 proot 环境是两个独立的环境，对应的 ssh 实际也是分开的，所以实际需要本题装一次 ssh 在 proot 环境再装一次
+本体宿主（Termux）环境与 proot 环境是两个独立的环境，对应的 ssh 实际也是分开的，所以实际需要宿主装一次 ssh 在 proot 环境再装一次
 
 1. 安装 OpenSSH
 	1. 安装：输入 `pkg install openssh -y`
