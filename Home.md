@@ -44,7 +44,7 @@ termux-change-repo
 ## 安装必要工具
 
 ```shell
-pkg update && pkg install -y proot-distro expect
+pkg update && pkg install -y proot-distro expect tmux
 ```
 
 ## 登录自启 SSH 与开屏信息
