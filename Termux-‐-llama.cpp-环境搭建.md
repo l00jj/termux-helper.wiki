@@ -76,6 +76,7 @@ apt update && apt install -y build-essential cmake git libssl-dev libopenblas-de
 
 ```
 git clone https://github.com/ggerganov/llama.cpp
+# cd ~/llama.cpp && git pull 
 ```
 
 ```shell
