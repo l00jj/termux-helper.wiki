@@ -1,7 +1,7 @@
 ### 第一步：创建环境
 
 ```shell
-proot-distro install --override-alias llm debian
+proot-distro install --override-alias llm ubuntu
 ```
 
 ### 第二步：安装 Python 并指定虚拟环境
