@@ -3,6 +3,33 @@
 最好先查看最新的使用方法
 https://github.com/termux/proot-distro
 
+
+# Proot-distro 5 方案
+
+
+https://github.com/termux/proot-distro
+
+```
+cd ~/
+
+# 下载 Ubuntu
+curl -L -o ubuntu.tar.xz \
+https://gitee.com/l00jj/termux-helper/releases/download/v25.10-ubuntu/ubuntu-questing-aarch64-pd-v4.30.1.tar.xz
+
+
+# 安装
+proot-distro install ~/ubuntu.tar.xz --name ubuntu
+```
+
+
+```
+scp ubuntu.tar.xz user@192.168.1.100:/home/user/
+```
+
+
+
+
+
 # 非指定下载
 
 如果只希望创建多环境，可以直接用替身名实现多环境
@@ -61,3 +88,6 @@ proot-distro install <alias> # 例如 ubuntu24.sh 就就填写 ubuntu24
 ```shell
 proot-distro login ubuntu # debian or ubuntu
 ```
+
+
+
