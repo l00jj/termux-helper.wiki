@@ -44,7 +44,7 @@ termux-change-repo
 ## 安装必要工具
 
 ```shell
-pkg update && pkg install -y proot-distro expect tmux
+pkg update && pkg install -y proot-distro expect tmux wget
 ```
 
 ## 登录自启 SSH 与开屏信息
@@ -64,10 +64,15 @@ curl -fL https://raw.githubusercontent.com/l00jj/termux-helper/refs/heads/main/s
 
 安装 Ubuntu
 ```shell
-proot-distro install ubuntu
+wget https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-arm64.tar.gz
+```
+```shell
+proot-distro install ~/ubuntu-base-24.04.4-base-arm64.tar.gz --name ubuntu
+```
+```shell
 proot-distro login ubuntu
 ```
-> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[Termux ‐ 指定版本安装 Ubuntu Debian]]  
+> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[Termux-‐-安装多版本-Linux]]  
 > 检查当前版本：lsb_release -a  
 
 
