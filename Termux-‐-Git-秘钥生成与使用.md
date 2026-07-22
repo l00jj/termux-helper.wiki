@@ -60,7 +60,7 @@ ls /etc/ssh
 
 ## 查看秘钥
 ```shell
-cat ssh_host_ed25519_key.pub
+cat /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
 ## 其他功能
