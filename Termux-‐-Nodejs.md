@@ -8,7 +8,7 @@ Termux 中 Ubuntu 环境内使用 Nodejs
 https://nodejs.org/en/download
 
 ```shell
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.6/install.sh | bash
 ```
 
 ```shell
