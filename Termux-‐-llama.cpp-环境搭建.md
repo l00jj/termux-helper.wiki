@@ -77,6 +77,9 @@ git clone https://github.com/ggerganov/llama.cpp
 # cd ~/llama.cpp && git pull 
 ```
 
+由于前端是采用 vite 故需要 node 进行编译且版本需要较新，不然会去进行 huggingface 下载，需要修改网络代理
+
+
 ```shell
 # 进入目录并彻底清空环境
 rm -rf ~/llama.cpp/build
