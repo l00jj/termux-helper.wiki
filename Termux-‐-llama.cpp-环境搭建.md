@@ -1,8 +1,6 @@
 ### 第一步：创建环境
 
-```shell
-proot-distro install --override-alias llm ubuntu
-```
+由于变动较大，参考正常创建 ubuntu 流程
 
 ### 第二步：安装 Python 并指定虚拟环境
 
