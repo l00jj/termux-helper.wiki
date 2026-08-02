@@ -5,11 +5,11 @@ Termux 中 Ubuntu 环境内使用 Nodejs
 ## 直接通过压缩包安装
 
 Nodejs 国内通道
-淘宝 npm 镜像：https://npmmirror.com/mirrors/node/
-腾讯云镜像：https://mirrors.cloud.tencent.com/nodejs-release/
-华为云镜像：https://mirrors.huaweicloud.com/nodejs/
-中科大镜像：https://mirrors.ustc.edu.cn/node/
-清华源镜像：https://mirrors.tuna.tsinghua.edu.cn/nodejs-release/
+淘宝 npm 镜像：https://npmmirror.com/mirrors/node/  
+腾讯云镜像：https://mirrors.cloud.tencent.com/nodejs-release/  
+华为云镜像：https://mirrors.huaweicloud.com/nodejs/  
+中科大镜像：https://mirrors.ustc.edu.cn/node/  
+清华源镜像：https://mirrors.tuna.tsinghua.edu.cn/nodejs-release/  
 
 ```shell
 # 使用 wget 从腾讯云镜像下载
