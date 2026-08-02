@@ -1,8 +1,16 @@
-### 第一步：创建环境
+## 第一步：创建环境
 
 由于变动较大，参考正常创建 ubuntu 流程
 
-### 第二步：安装 Python 并指定虚拟环境
+## 第二步：安装必要环境
+
+### Nodejs
+
+由于前端是采用 vite 故需要 node 进行编译且版本需要较新
+
+不然会去进行 huggingface 下载，需要修改网络代理
+
+### 安装 Python 并指定虚拟环境
 
 ```shell
 apt update && apt install -y nano python3 python3-pip python3-venv
@@ -19,7 +27,7 @@ python3 -m venv ~/venv/llm-env
 source ~/venv/llm-env/bin/activate
 ```
 
-### 第三步：必要工序
+## 第三步：必要工序
 
 **关键点是屏蔽 Termux 宿主环境的工具干扰**
 
@@ -65,7 +73,7 @@ EOF
 source ~/.bashrc
 ```
 
-### 第三步：编译 llama.cpp
+## 第四步：编译 llama.cpp
 
 ```shell
 # 必要依赖
@@ -76,9 +84,6 @@ apt update && apt install -y build-essential cmake git libssl-dev libopenblas-de
 git clone https://github.com/ggerganov/llama.cpp
 # cd ~/llama.cpp && git pull 
 ```
-
-由于前端是采用 vite 故需要 node 进行编译且版本需要较新，不然会去进行 huggingface 下载，需要修改网络代理
-
 
 ```shell
 # 进入目录并彻底清空环境
@@ -102,7 +107,7 @@ make -j$(nproc)
 > **如果编译有问题**
 > 查询 `grep "com.termux" CMakeCache.txt` 是否为空，如不为空可能就是工具链调度问题
 
-### 第四步：安装魔塔
+## 第五步：安装魔塔
 
 ```shell
 pip install modelscope --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple
