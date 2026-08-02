@@ -2,6 +2,35 @@ Termux 中 Ubuntu 环境内使用 Nodejs
 
 # 方案一：Ubuntu 安装 Nodejs
 
+## 直接通过压缩包安装
+
+Nodejs 国内通道
+淘宝 npm 镜像：https://npmmirror.com/mirrors/node/
+腾讯云镜像：https://mirrors.cloud.tencent.com/nodejs-release/
+华为云镜像：https://mirrors.huaweicloud.com/nodejs/
+中科大镜像：https://mirrors.ustc.edu.cn/node/
+清华源镜像：https://mirrors.tuna.tsinghua.edu.cn/nodejs-release/
+
+```shell
+# 使用 wget 从腾讯云镜像下载
+wget https://mirrors.cloud.tencent.com/nodejs-release/v24.18.1/node-v24.18.1-linux-arm64.tar.xz
+```
+
+```shell
+# 解压文件到 /usr/local/lib 目录与默认的 apt 安装值 /usr/bin 区分
+# -x: 解压 -J: 支持 .xz 格式 -f: 指定文件名[reference:2]
+tar -xJf node-v24.18.1-linux-arm64.tar.xz -C /usr/local/lib/
+
+# 创建软链接
+ln -s /usr/local/lib/node-v24.18.1-linux-arm64/bin/node /usr/local/bin/node
+ln -s /usr/local/lib/node-v24.18.1-linux-arm64/bin/npm /usr/local/bin/npm
+ln -s /usr/local/lib/node-v24.18.1-linux-arm64/bin/npx /usr/local/bin/npx
+```
+
+
+
+## 使用 Nodejs 版本管理器安装
+
 ✅ 在 Ubuntu 环境中直接装，最简单  
 ❌ 整个环境是标记是 aarch64 环境，一般可以正常使用但如果有功能涉及底层，如需要 mDNS 或底层操作等，那么是走不通的，会遇到很多问题，不能简单解决  
 
@@ -125,55 +154,6 @@ npm link better-sqlite3
 const Database = require('better-sqlite3');
 const db = new Database(':memory:');
 console.log(db.prepare("SELECT 'Success' AS message").get());
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# 安装 Python
-
-# 基础开发环境
-
-```shell
-apt update && apt install -y make build-essential clang cmake ninja-build
-```
-
-
-如果不需要指定版本可以直接安装
-```shell
-apt install -y python3 python3-pip python-is-python3
-```
-
-*验证*
-```shell
-python -V
-```
-
-
-
-
-
-
-# 部署 OpenCV
-
-必要图形库
-```shell
-apt install -y libgl1 libx11-6 libglib2.0-0 libsm6 libxrender1 libxext6 libgomp1 ccache
-```
-
-安装 opencv-python-headless ，一般会自动找到轮子安装比较快速
-```shell
-pip install opencv-python-headless --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 
