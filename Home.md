@@ -72,7 +72,7 @@ proot-distro install ~/ubuntu-base-24.04.4-base-arm64.tar.gz --name ubuntu
 ```shell
 proot-distro login ubuntu
 ```
-> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[[ Termux-‐-安装多版本-Proot ]]]
+> 如果速度过慢或需要指定版本安装，本流程参考版本为 25.10，参考 [[Termux-‐-安装多版本-Proot]]
 > 检查当前版本：cat /etc/os-release
 
 
