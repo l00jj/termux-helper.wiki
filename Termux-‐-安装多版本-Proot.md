@@ -9,6 +9,12 @@ https://github.com/termux/proot-distro
 
 https://github.com/termux/proot-distro
 
+### Termux 镜像仓库
+https://hub.docker.com/r/termux/termux-docker
+
+### Ubuntu 镜像仓库
+https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-arm64.tar.gz
+
 ```
 cd ~/
 
