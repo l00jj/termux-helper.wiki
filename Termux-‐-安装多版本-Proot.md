@@ -21,8 +21,9 @@ skopeo copy \
   oci-archive:termux.oci.tar:termux/termux-docker:aarch64
 ```
 
+这里需要使用本地路径，不然等于进行 docker 搜索
 ```shell
-proot-distro install  termux.oci.tar --name termux
+proot-distro install ~/termux.oci.tar --name termux
 ```
 
 ### Ubuntu 使用国内镜像仓库
