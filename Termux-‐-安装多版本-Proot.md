@@ -9,11 +9,31 @@ https://github.com/termux/proot-distro
 
 https://github.com/termux/proot-distro
 
-### Termux 镜像仓库
-https://hub.docker.com/r/termux/termux-docker
+### Termux 使用快速镜像下载
 
-### Ubuntu 镜像仓库
-https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-arm64.tar.gz
+```shell
+apk install -y skopeo
+```
+
+```shell
+skopeo copy \
+  docker://docker.1ms.run/termux/termux-docker:aarch64 \
+  oci-archive:termux.oci.tar:termux/termux-docker:aarch64
+```
+
+```shell
+proot-distro install  termux.oci.tar --name termux
+```
+
+### Ubuntu 使用国内镜像仓库
+
+
+
+```shell
+wget https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-arm64.tar.gz
+```
+
+
 
 ```
 cd ~/
