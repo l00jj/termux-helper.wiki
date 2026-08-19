@@ -13,18 +13,16 @@ Nodejs 国内通道
 
 ```shell
 # 使用 wget 从腾讯云镜像下载
-wget https://mirrors.cloud.tencent.com/nodejs-release/v24.18.1/node-v24.18.1-linux-arm64.tar.xz
-```
+wget https://mirrors.cloud.tencent.com/nodejs-release/v24.19.0/node-v24.19.0-linux-arm64.tar.xz
 
-```shell
 # 解压文件到 /usr/local/lib 目录与默认的 apt 安装值 /usr/bin 区分
 # -x: 解压 -J: 支持 .xz 格式 -f: 指定文件名[reference:2]
-tar -xJf node-v24.18.1-linux-arm64.tar.xz -C /usr/local/lib/
+tar -xJf node-v24.19.0-linux-arm64.tar.xz -C /usr/local/lib/
 
 # 创建软链接
-ln -s /usr/local/lib/node-v24.18.1-linux-arm64/bin/node /usr/local/bin/node
-ln -s /usr/local/lib/node-v24.18.1-linux-arm64/bin/npm /usr/local/bin/npm
-ln -s /usr/local/lib/node-v24.18.1-linux-arm64/bin/npx /usr/local/bin/npx
+ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/node /usr/local/bin/node
+ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/npm /usr/local/bin/npm
+ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/npx /usr/local/bin/npx
 ```
 
 
