@@ -23,6 +23,7 @@ tar -xJf node-v24.19.0-linux-arm64.tar.xz -C /usr/local/lib/
 ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/node /usr/local/bin/node
 ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/npm /usr/local/bin/npm
 ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/npx /usr/local/bin/npx
+ln -s /usr/local/lib/node-v24.19.0-linux-arm64/bin/corepack /usr/local/bin/corepack
 ```
 
 
