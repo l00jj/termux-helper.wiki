@@ -12,7 +12,7 @@ https://github.com/termux/proot-distro
 ### Termux 使用快速镜像下载
 
 ```shell
-apk install -y skopeo
+pkg install -y skopeo
 ```
 
 ```shell
