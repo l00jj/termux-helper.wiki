@@ -3,8 +3,31 @@
 最好先查看最新的使用方法
 https://github.com/termux/proot-distro
 
+# 备份镜像
+
+```shell
+# Ubuntu 26.04
+skopeo copy \
+  --override-arch arm64 \
+  --override-os linux \
+  docker://docker.1ms.run/library/ubuntu:26.04 \
+  oci-archive:ubuntu-26.04-arm64.oci.tar
+```
+
+```shell
+# Termux
+skopeo copy \
+  --override-arch arm64 \
+  --override-os linux \
+  docker://docker.1ms.run/termux/termux-docker:aarch64 \
+  oci-archive:termux.oci.tar
+```
+
+
 
 # Proot-distro 5 方案
+
+
 
 
 https://github.com/termux/proot-distro
@@ -67,9 +90,9 @@ proot-distro install --override-alias ubuntu-venv ubuntu
 > --override-alias 后面跟的是名字，用于启动
 > 安装后会提示启动指令
 
-# 指定版本下载
+# 旧版本 指定版本下载
 
-## 1. 默认下载找到地址
+## 下载镜像
 
 首先下载文件到 `~/`
 ```shell
@@ -102,14 +125,10 @@ TARBALL_URL['aarch64']="~/ubuntu-jammy-aarch64-pd-v4.11.0.tar.xz"
 TARBALL_SHA256['aarch64']="caddd5b6d4dc48fd028e369a9ecb101f96e01ad3957b46e77f637252612ec628"
 ```
 
-
 ## 2. 安装
-
 ```shell
 proot-distro install <alias> # 例如 ubuntu24.sh 就就填写 ubuntu24
 ```
-
-
 
 ## 启动
 
