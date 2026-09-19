@@ -5,6 +5,13 @@ https://github.com/termux/proot-distro
 
 # 备份镜像
 
+主要在 linux 或者 proot 环境下使用 skopeo 进行镜像下载
+
+```shell
+# Ubuntu 26.04 镜像查询
+skopeo inspect docker://docker.1ms.run/library/ubuntu:26.04
+```
+
 ```shell
 # Ubuntu 26.04
 skopeo copy \
@@ -15,7 +22,12 @@ skopeo copy \
 ```
 
 ```shell
-# Termux
+# Termux 镜像查询
+skopeo inspect docker://docker.1ms.run/termux/termux-docker:aarch64
+```
+
+```shell
+# Termux 镜像下载
 skopeo copy \
   --override-arch arm64 \
   --override-os linux \
@@ -27,61 +39,36 @@ skopeo copy \
 
 # Proot-distro 5 方案
 
-
-
-
-https://github.com/termux/proot-distro
-
-### Termux 使用快速镜像下载
-
-```shell
-apk install -y skopeo
-```
-
-```shell
-skopeo copy \
-  docker://docker.1ms.run/termux/termux-docker:aarch64 \
-  oci-archive:termux.oci.tar:termux/termux-docker:aarch64
-```
-
-这里需要使用本地路径，不然等于进行 docker 搜索
-```shell
-proot-distro install ~/termux.oci.tar --name termux
-```
-
-### Ubuntu 使用国内镜像仓库
-
+正常可以直接使用镜像仓库地址进行下载并安装 
+`proot-distro install docker.1ms.run/library/ubuntu:26.04 --name ubuntu` 
+但加速未必永远可靠，故一般使用备份地址
 
 
 ```shell
-wget https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-arm64.tar.gz
+# Ubuntu 26.04 镜像
+wget https://github.com/l00jj/termux-helper/releases/download/mirrors-ubuntu/ubuntu-26.04-arm64.oci.tar
+# Termux 镜像
+wget https://github.com/l00jj/termux-helper/releases/download/mirrors-termux/termux-20260913.oci.tar
+```
+
+### 安装 Ubuntu 环境
+
+```shell
+proot-distro install ~/ubuntu-26.04-arm64.oci.tar --name termux
+```
+
+### 安装 Termux 环境
+
+
+```shell
+proot-distro install ~/termux-20260913.oci.tar --name termux
 ```
 
 
 
-```
-cd ~/
+# 旧版本使用
 
-# 下载 Ubuntu
-curl -L -o ubuntu.tar.xz \
-https://gitee.com/l00jj/termux-helper/releases/download/v25.10-ubuntu/ubuntu-questing-aarch64-pd-v4.30.1.tar.xz
-
-proot-distro install docker.1ms.run/library/ubuntu:26.04 --name ubuntu
-
-# 安装
-proot-distro install ~/ubuntu.tar.xz --name ubuntu
-```
-
-
-```
-scp ubuntu.tar.xz user@192.168.1.100:/home/user/
-```
-
-
-
-
-
-# 非指定下载
+## 自动安装新版
 
 如果只希望创建多环境，可以直接用替身名实现多环境
 ```shell
@@ -90,9 +77,9 @@ proot-distro install --override-alias ubuntu-venv ubuntu
 > --override-alias 后面跟的是名字，用于启动
 > 安装后会提示启动指令
 
-# 旧版本 指定版本下载
+## 指定镜像安装
 
-## 下载镜像
+### 下载镜像
 
 首先下载文件到 `~/`
 ```shell
@@ -125,12 +112,12 @@ TARBALL_URL['aarch64']="~/ubuntu-jammy-aarch64-pd-v4.11.0.tar.xz"
 TARBALL_SHA256['aarch64']="caddd5b6d4dc48fd028e369a9ecb101f96e01ad3957b46e77f637252612ec628"
 ```
 
-## 2. 安装
+### 安装
 ```shell
 proot-distro install <alias> # 例如 ubuntu24.sh 就就填写 ubuntu24
 ```
 
-## 启动
+### 启动
 
 ```shell
 proot-distro login ubuntu # debian or ubuntu
