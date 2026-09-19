@@ -43,6 +43,7 @@ cd ~/
 curl -L -o ubuntu.tar.xz \
 https://gitee.com/l00jj/termux-helper/releases/download/v25.10-ubuntu/ubuntu-questing-aarch64-pd-v4.30.1.tar.xz
 
+proot-distro install docker.1ms.run/library/ubuntu:26.04 --name ubuntu
 
 # 安装
 proot-distro install ~/ubuntu.tar.xz --name ubuntu
